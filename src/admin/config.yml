@@ -10,8 +10,8 @@ public_folder: "/static/img"
 local_backend: true
 
 collections:
-  - label: "News / Blog"
-    name: "blog"
+  - label: "News"
+    name: "news"
     folder: "src/posts"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
