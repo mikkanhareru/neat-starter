@@ -1,34 +1,84 @@
 backend:
-  # Use netlify identity as backend
-  ### enable below lines for github integration ###
   name: github
   repo: mikkanhareru/neat-starter
+  branch: master
+
 media_folder: "src/static/img"
 public_folder: "/static/img"
 
 # Please run "npx netlify-cms-proxy-server" for local backend
 local_backend: true
-# publish_mode: editorial_workflow
+
 collections:
-  - label: "Blog"
+  - label: "News / Blog"
     name: "blog"
     folder: "src/posts"
     create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     editor:
       preview: false
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Description", name: "description", widget: "string" }
+      - { label: "Description", name: "description", widget: "text", required: false }
       - { label: "Author", name: "author", widget: "string" }
       - { label: "Publish Date", name: "date", widget: "datetime" }
       - { label: "Body", name: "body", widget: "markdown" }
-      - widget: select
-        label: "tags"
-        name: "tags"
-        multiple: true
-        create: true
-        options: ["Tags", "created", "from", "config.yml"]
-  - label: "Settings"
+
+  - label: "Members"
+    name: "members"
+    folder: "src/members"
+    create: true
+    slug: "{{order}}-{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Role / Title", name: "role", widget: "string" }
+      - label: "Group"
+        name: "group"
+        widget: "select"
+        options: ["Faculty", "Students", "Alumni"]
+        default: "Students"
+      - { label: "Email", name: "email", widget: "string", required: false }
+      - { label: "Photo", name: "photo", widget: "image", required: false }
+      - { label: "Sort Order", name: "order", widget: "number", default: 99, value_type: "int" }
+      - { label: "Bio", name: "body", widget: "markdown", required: false }
+
+  - label: "Research Areas"
+    name: "research"
+    folder: "src/research"
+    create: true
+    slug: "{{order}}-{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Icon (emoji)", name: "icon", widget: "string", required: false }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Sort Order", name: "order", widget: "number", default: 99, value_type: "int" }
+      - { label: "Details", name: "body", widget: "markdown", required: false }
+
+  - label: "Publications"
+    name: "publications"
+    folder: "src/publications"
+    create: true
+    slug: "{{year}}-{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Authors", name: "authors", widget: "string" }
+      - { label: "Venue", name: "venue", widget: "string" }
+      - { label: "Year", name: "year", widget: "number", value_type: "int" }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options: ["Journal", "Conference", "Workshop", "Other"]
+        default: "Conference"
+        required: false
+      - { label: "Link (URL)", name: "link", widget: "string", required: false }
+
+  - label: "Site Settings"
     name: "settings"
     editor:
       preview: false
@@ -40,25 +90,12 @@ collections:
           - label: Nav Items
             name: items
             widget: list
-            allow_add: false
             collapsed: false
             fields:
               - { label: Title, name: text, widget: string }
               - { label: URL, name: url, widget: string }
-      - label: "Quick Links"
-        name: "links"
-        file: "src/_data/quicklinks.yaml"
-        fields:
-          - label: Nav Items
-            name: links
-            widget: list
-            collapsed: false
-            fields:
-              - { label: Title, name: title, widget: string }
-              - { label: URL, name: url, widget: string }
-              - { label: Description, name: desc, widget: string }
       - label: "Meta Settings"
-        name: "settings"
+        name: "meta"
         file: "src/_data/settings.yaml"
         fields:
           - { label: Name, name: name, widget: string }

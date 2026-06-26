@@ -1,0 +1,40 @@
+---
+layout: default
+title: Members
+description: Faculty, students, and alumni of the High Performance Computing Lab.
+permalink: /members/
+---
+
+<section class="section">
+    <p class="eyebrow">People</p>
+    <h1 class="section-title">Members</h1>
+    <p class="mt-4 max-w-2xl text-lg text-gray-500">
+        The people driving our research in high performance computing.
+    </p>
+
+    {% set groups = ["Faculty", "Students", "Alumni"] %}
+    {% for group in groups %}
+        {% set people = collections.members | selectattr("data.group", "equalto", group) %}
+        {% if people | length %}
+            <div class="mt-14">
+                <h2 class="text-xl font-bold text-gray-900 border-b border-gray-100 pb-2">{{ group }}</h2>
+                <div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                    {% for m in people | sort(attribute="data.order") %}
+                        <div class="card text-center">
+                            <img src="{{ m.data.photo }}" alt="{{ m.data.name }}"
+                                 class="mx-auto h-28 w-28 rounded-full object-cover bg-gray-100 p-2">
+                            <h3 class="mt-4 text-lg font-semibold text-gray-900">{{ m.data.name }}</h3>
+                            <p class="text-primary-600 text-sm font-medium">{{ m.data.role }}</p>
+                            {% if m.templateContent %}
+                                <div class="mt-2 text-sm text-gray-500">{{ m.templateContent | safe }}</div>
+                            {% endif %}
+                            {% if m.data.email %}
+                                <a href="mailto:{{ m.data.email }}" class="mt-3 inline-block text-sm text-gray-400 hover:text-primary-600">{{ m.data.email }}</a>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+</section>

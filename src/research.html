@@ -1,0 +1,28 @@
+---
+layout: default
+title: Research
+description: Research themes of the High Performance Computing Lab.
+permalink: /research/
+---
+
+<section class="section">
+    <p class="eyebrow">What we do</p>
+    <h1 class="section-title">Research</h1>
+    <p class="mt-4 max-w-2xl text-lg text-gray-500">
+        Our work spans computer architecture, systems software, and the optimization
+        of large-scale scientific applications.
+    </p>
+
+    <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {% for p in collections.project | sort(attribute="data.order") %}
+            <div class="card">
+                <div class="text-3xl">{{ p.data.icon }}</div>
+                <h3 class="mt-4 text-lg font-bold text-gray-900">{{ p.data.title }}</h3>
+                <p class="mt-2 text-gray-600">{{ p.data.summary }}</p>
+                {% if p.templateContent %}
+                    <div class="prose prose-sm mt-3 text-gray-600">{{ p.templateContent | safe }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>

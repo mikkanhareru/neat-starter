@@ -17,6 +17,15 @@ module.exports = function (eleventyConfig) {
     );
   });
 
+  // Unique, descending list of years from a collection (for grouping publications)
+  eleventyConfig.addFilter("uniqueYears", (arr) => {
+    const years = (arr || []).map((item) => item.data.year);
+    return [...new Set(years)].sort((a, b) => b - a);
+  });
+
+  // Limit a list to the first N items (for "recent" sections)
+  eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
+
   // Syntax Highlighting for Code blocks
   eleventyConfig.addPlugin(syntaxHighlight);
 
@@ -41,7 +50,7 @@ module.exports = function (eleventyConfig) {
   // Minify HTML
   eleventyConfig.addTransform("htmlmin", function (content, outputPath) {
     // Eleventy 1.0+: use this.inputPath and this.outputPath instead
-    if (outputPath.endsWith(".html")) {
+    if (outputPath && outputPath.endsWith(".html")) {
       let minified = htmlmin.minify(content, {
         useShortDoctype: true,
         removeComments: true,

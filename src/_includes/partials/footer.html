@@ -1,9 +1,31 @@
-<footer class="{{ 'fixed' if path == 'home' }} bottom-0 text-center w-full py-4">
-    <small class="text-gray-500">Copyright ©
-        {{settings.name}}
-        2020. Made with ❤ by
-        <a href="{{settings.url}}" target="_blank" class="underline">{{settings.author}}</a>
-        •
-        <a href="https://github.com/surjithctly/neat-starter" class="underline" target="_blank" rel="noopener">View on Github</a>
-    </small>
+<footer class="mt-20 border-t border-gray-100 bg-gray-50">
+    <div class="container max-w-5xl py-12">
+        <div class="grid gap-8 md:grid-cols-3">
+            <div>
+                <h3 class="font-bold text-gray-900">{{ settings.name }}</h3>
+                <p class="mt-2 text-sm text-gray-500">
+                    Graduate School of Information Sciences,<br>
+                    Tohoku University, Sendai, Japan
+                </p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-gray-900">Explore</h4>
+                <ul class="mt-2 space-y-1 text-sm">
+                    {% for item in navigation.items %}
+                        <li><a href="{{ item.url }}" class="text-gray-500 hover:text-primary-600">{{ item.text }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-gray-900">Contact</h4>
+                <p class="mt-2 text-sm text-gray-500">
+                    PI: {{ settings.author }}<br>
+                    <a href="/contact/" class="text-primary-600 hover:underline">Get in touch →</a>
+                </p>
+            </div>
+        </div>
+        <div class="mt-10 border-t border-gray-200 pt-6 text-center text-sm text-gray-400">
+            © {{ year }} {{ settings.name }}. All rights reserved.
+        </div>
+    </div>
 </footer>
