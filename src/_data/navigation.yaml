@@ -9,6 +9,6 @@ items:
   - text: Publications
     url: "/publications/"
   - text: News
-    url: "/blog/"
+    url: "/news/"
   - text: Contact
     url: "/contact/"
