@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: mikkanhareru/neat-starter
+  repo: sato-lab-tohoku/official-web
   branch: master
 
 media_folder: "src/static/img"
