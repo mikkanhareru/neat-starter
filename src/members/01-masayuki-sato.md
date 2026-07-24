@@ -1,9 +1,10 @@
 ---
 name: Masayuki Sato
-role: Principal Investigator
+role: Associate Professor
 group: Faculty
-email: masa@example.tohoku.ac.jp
-photo: /static/img/icon.svg
+email: masa@tohoku.ac.jp
+photo: /static/img/members/masayuki_sato.jpeg
 order: 1
 ---
-Placeholder bio. Brief research interests and background for the PI go here.
+
+He is currently an associate professor since January 2020. His main research topics include high performance and low power computer architecture and applications.

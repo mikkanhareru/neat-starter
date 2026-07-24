@@ -14,7 +14,7 @@ permalink: /members/
 
     {% set groups = ["Faculty", "Students", "Alumni"] %}
     {% for group in groups %}
-        {% set people = collections.members | selectattr("data.group", "equalto", group) %}
+        {% set people = collections.members | filterByAttr("group", group) %}
         {% if people | length %}
             <div class="mt-14">
                 <h2 class="text-xl font-bold text-gray-900 border-b border-gray-100 pb-2">{{ group }}</h2>

@@ -73,7 +73,7 @@ collections:
       - label: "Type"
         name: "type"
         widget: "select"
-        options: ["Journal", "Conference", "Workshop", "Other"]
+        options: ["Journal", "Conference", "Workshop", "Presentation", "Other"]
         default: "Conference"
         required: false
       - { label: "Link (URL)", name: "link", widget: "string", required: false }
