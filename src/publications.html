@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Publications
-description: Selected publications from the High Performance Computing Lab.
+description: Publications and presentations from the High Performance Computing Lab.
 permalink: /publications/
 ---
 
@@ -9,18 +9,20 @@ permalink: /publications/
     <p class="eyebrow">Research Output</p>
     <h1 class="section-title">Publications</h1>
     <p class="mt-4 max-w-2xl text-lg text-gray-500">
-        A selection of our recent papers. See each entry for the full reference.
+        Recent journal articles, conference papers, and presentations from our laboratory.
     </p>
 
     {% set pubs = collections.publication %}
-    {% set years = pubs | uniqueYears %}
+    {% set years = pubs | uniqueFiscalYears %}
 
     {% for year in years %}
         <div class="mt-12">
-            <h2 class="text-2xl font-bold text-primary-700">{{ year }}</h2>
+            <h2 class="text-2xl font-bold text-primary-700">
+                FY{{ year }}{% if year == 2025 or year == 2024 %} <span class="text-lg font-medium text-gray-400">(from <a href="https://www.cal.is.tohoku.ac.jp" target="_blank" rel="noopener" class="hover:text-primary-600 hover:underline">Computer Architecture Laboratory</a>)</span>{% endif %}
+            </h2>
             <ul class="mt-4 space-y-5">
                 {% for p in pubs %}
-                    {% if p.data.year == year %}
+                    {% if (p.data.year | fiscalYear(p.data.month)) == year %}
                         <li class="border-l-2 border-gray-100 pl-4">
                             <p class="font-semibold text-gray-900">{{ p.data.title }}</p>
                             <p class="text-sm text-gray-600">{{ p.data.authors }}</p>
