@@ -17,14 +17,30 @@ module.exports = function (eleventyConfig) {
     );
   });
 
-  // Unique, descending list of years from a collection (for grouping publications)
-  eleventyConfig.addFilter("uniqueYears", (arr) => {
-    const years = (arr || []).map((item) => item.data.year);
+  // Japanese fiscal year (April-March) for a given calendar year + month
+  eleventyConfig.addFilter("fiscalYear", (year, month) =>
+    month && month <= 3 ? year - 1 : year
+  );
+
+  // Unique, descending list of fiscal years from a collection (for grouping publications)
+  eleventyConfig.addFilter("uniqueFiscalYears", (arr) => {
+    const years = (arr || []).map((item) =>
+      item.data.month && item.data.month <= 3
+        ? item.data.year - 1
+        : item.data.year
+    );
     return [...new Set(years)].sort((a, b) => b - a);
   });
 
   // Limit a list to the first N items (for "recent" sections)
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
+
+  // Filter a collection to items whose data.<key> equals value
+  // (Nunjucks' built-in selectattr only supports truthy checks, not
+  // Jinja2-style selectattr(attr, "equalto", value) comparisons)
+  eleventyConfig.addFilter("filterByAttr", (arr, key, value) =>
+    (arr || []).filter((item) => item.data && item.data[key] === value)
+  );
 
   // Syntax Highlighting for Code blocks
   eleventyConfig.addPlugin(syntaxHighlight);

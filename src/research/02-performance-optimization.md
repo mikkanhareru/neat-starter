@@ -1,6 +1,6 @@
 ---
-title: Performance Modeling & Optimization
-summary: "Placeholder summary: performance modeling, auto-tuning, and optimization of large-scale scientific applications on supercomputers."
-icon: "📈"
+title: Machine Learning
+summary: "Machine learning and AI techniques applied to and accelerated by high performance computing systems."
+icon: "🤖"
 order: 2
 ---
