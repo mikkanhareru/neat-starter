@@ -1,0 +1,64 @@
+<!-- Hero -->
+<section class="relative overflow-hidden bg-gradient-to-br from-primary-800 via-primary-700 to-primary-900 text-white">
+    <div class="container max-w-5xl py-24 lg:py-32">
+        <p class="text-sm font-semibold uppercase tracking-wider text-primary-200">
+            {{ t.home.hero_eyebrow }}
+        </p>
+        <h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight lg:text-6xl">
+            {{ t.site_name }} <span class="block text-xl font-medium text-white lg:text-2xl mt-2">{{ t.home.hero_subtitle }}</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg text-primary-100">
+            {{ t.home.hero_body }}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+            <a href="/{{ page.lang }}/research/" class="rounded-lg bg-white px-6 py-3 font-semibold text-primary-700 transition hover:bg-primary-50">{{ t.home.cta_research }}</a>
+            <a href="/{{ page.lang }}/members/" class="rounded-lg border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10">{{ t.home.cta_members }}</a>
+            <a href="/{{ page.lang }}/prospective-students/" class="rounded-lg border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10">{{ t.home.cta_prospective }}</a>
+        </div>
+    </div>
+</section>
+
+<!-- Research highlights -->
+<section class="section">
+    <div class="flex items-end justify-between">
+        <div>
+            <p class="eyebrow">{{ t.home.research_eyebrow }}</p>
+            <h2 class="section-title">{{ t.home.research_title }}</h2>
+        </div>
+        <a href="/{{ page.lang }}/research/" class="hidden text-primary-600 font-medium hover:underline sm:block">{{ t.home.view_all }}</a>
+    </div>
+    <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+        {% for p in collections.project | filterByLang(page.lang) | sort(attribute="data.order") | limit(3) %}
+            <a href="/{{ page.lang }}/research/" class="card block">
+                <div class="text-3xl">{{ p.data.icon }}</div>
+                <h3 class="mt-4 text-lg font-bold text-gray-900">{{ p.data.title }}</h3>
+                <p class="mt-2 text-gray-700">{{ p.data.summary }}</p>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Recent news -->
+<section class="bg-gray-50">
+    <div class="section">
+        <div class="flex items-end justify-between">
+            <div>
+                <p class="eyebrow">{{ t.home.news_eyebrow }}</p>
+                <h2 class="section-title">{{ t.home.news_title }}</h2>
+            </div>
+            <a href="/{{ page.lang }}/news/" class="hidden text-primary-600 font-medium hover:underline sm:block">{{ t.home.all_news }}</a>
+        </div>
+        <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {% for post in collections.post | filterByLang(page.lang) | reverse | limit(3) %}
+                <a href="{{ post.url }}" class="card block">
+                    <time class="text-sm text-gray-400">{{ post.date | readableDate }}</time>
+                    <h3 class="mt-2 text-lg font-bold text-gray-900">{{ post.data.title }}</h3>
+                    {% if post.data.description %}
+                        <p class="mt-2 text-gray-700">{{ post.data.description }}</p>
+                    {% endif %}
+                    <span class="mt-3 inline-block font-medium text-primary-600">{{ t.home.read_more }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>

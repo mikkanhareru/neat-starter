@@ -9,10 +9,29 @@ public_folder: "/static/img"
 # Please run "npx netlify-cms-proxy-server" for local backend
 local_backend: true
 
+i18n:
+  structure: multiple_folders
+  locales: [ja, en]
+  default_locale: ja
+
 collections:
-  - label: "News"
-    name: "news"
-    folder: "src/posts"
+  - label: "News (Japanese)"
+    name: "news_ja"
+    folder: "src/ja/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Author", name: "author", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - label: "News (English)"
+    name: "news_en"
+    folder: "src/en/posts"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     editor:
@@ -29,34 +48,37 @@ collections:
     folder: "src/members"
     create: true
     slug: "{{order}}-{{slug}}"
+    i18n: true
     editor:
       preview: false
     fields:
-      - { label: "Name", name: "name", widget: "string" }
-      - { label: "Role / Title", name: "role", widget: "string" }
+      - { label: "Name", name: "name", widget: "string", i18n: true }
+      - { label: "Role / Title", name: "role", widget: "string", i18n: true }
       - label: "Group"
         name: "group"
         widget: "select"
         options: ["Faculty", "Students", "Alumni"]
         default: "Students"
-      - { label: "Email", name: "email", widget: "string", required: false }
-      - { label: "Photo", name: "photo", widget: "image", required: false }
-      - { label: "Sort Order", name: "order", widget: "number", default: 99, value_type: "int" }
-      - { label: "Bio", name: "body", widget: "markdown", required: false }
+        i18n: duplicate
+      - { label: "Email", name: "email", widget: "string", required: false, i18n: duplicate }
+      - { label: "Photo", name: "photo", widget: "image", required: false, i18n: duplicate }
+      - { label: "Sort Order", name: "order", widget: "number", default: 99, value_type: "int", i18n: duplicate }
+      - { label: "Bio", name: "body", widget: "markdown", required: false, i18n: true }
 
   - label: "Research Areas"
     name: "research"
     folder: "src/research"
     create: true
     slug: "{{order}}-{{slug}}"
+    i18n: true
     editor:
       preview: false
     fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Icon (emoji)", name: "icon", widget: "string", required: false }
-      - { label: "Summary", name: "summary", widget: "text" }
-      - { label: "Sort Order", name: "order", widget: "number", default: 99, value_type: "int" }
-      - { label: "Details", name: "body", widget: "markdown", required: false }
+      - { label: "Title", name: "title", widget: "string", i18n: true }
+      - { label: "Icon (emoji)", name: "icon", widget: "string", required: false, i18n: duplicate }
+      - { label: "Summary", name: "summary", widget: "text", i18n: true }
+      - { label: "Sort Order", name: "order", widget: "number", default: 99, value_type: "int", i18n: duplicate }
+      - { label: "Details", name: "body", widget: "markdown", required: false, i18n: true }
 
   - label: "Publications"
     name: "publications"
@@ -87,17 +109,33 @@ collections:
         name: "items"
         file: "src/_data/navigation.yaml"
         fields:
-          - label: Nav Items
-            name: items
-            widget: list
-            collapsed: false
+          - label: "Japanese"
+            name: ja
+            widget: object
             fields:
-              - { label: Title, name: text, widget: string }
-              - { label: URL, name: url, widget: string }
+              - label: Nav Items
+                name: items
+                widget: list
+                collapsed: false
+                fields:
+                  - { label: Title, name: text, widget: string }
+                  - { label: URL, name: url, widget: string }
+          - label: "English"
+            name: en
+            widget: object
+            fields:
+              - label: Nav Items
+                name: items
+                widget: list
+                collapsed: false
+                fields:
+                  - { label: Title, name: text, widget: string }
+                  - { label: URL, name: url, widget: string }
       - label: "Meta Settings"
         name: "meta"
         file: "src/_data/settings.yaml"
         fields:
           - { label: Name, name: name, widget: string }
+          - { label: "Name (Japanese)", name: name_ja, widget: string }
           - { label: Author, name: author, widget: string }
           - { label: URL, name: url, widget: string }

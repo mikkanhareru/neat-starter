@@ -1,70 +1,17 @@
 ---
-layout: default
-title: false
-description: The High Performance Computing Lab at Tohoku University researches parallel architectures, performance optimization, and energy-efficient supercomputing.
-path: home
+permalink: /
 ---
-
-<!-- Hero -->
-<section class="relative overflow-hidden bg-gradient-to-br from-primary-800 via-primary-700 to-primary-900 text-white">
-    <div class="container max-w-5xl py-24 lg:py-32">
-        <p class="text-sm font-semibold uppercase tracking-wider text-primary-200">
-            Graduate School of Information Sciences / School of Engineering, Tohoku University
-        </p>
-        <h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight lg:text-6xl">
-            Sato Laboratory <span class="block text-xl font-medium text-white lg:text-2xl mt-2">(High Performance Computing Lab)</span>
-        </h1>
-        <p class="mt-6 max-w-2xl text-lg text-primary-100">
-            We conduct research centered on computer architecture—including computer organization and design—and extend our work to emerging computing paradigms such as quantum computing and machine learning (AI), as well as their applications.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-4">
-            <a href="/research/" class="rounded-lg bg-white px-6 py-3 font-semibold text-primary-700 transition hover:bg-primary-50">Explore our research</a>
-            <a href="/members/" class="rounded-lg border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10">Meet the team</a>
-        </div>
-    </div>
-</section>
-
-<!-- Research highlights -->
-<section class="section">
-    <div class="flex items-end justify-between">
-        <div>
-            <p class="eyebrow">What we do</p>
-            <h2 class="section-title">Research areas</h2>
-        </div>
-        <a href="/research/" class="hidden text-primary-600 font-medium hover:underline sm:block">View all →</a>
-    </div>
-    <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-        {% for p in collections.project | sort(attribute="data.order") | limit(3) %}
-            <a href="/research/" class="card block">
-                <div class="text-3xl">{{ p.data.icon }}</div>
-                <h3 class="mt-4 text-lg font-bold text-gray-900">{{ p.data.title }}</h3>
-                <p class="mt-2 text-gray-600">{{ p.data.summary }}</p>
-            </a>
-        {% endfor %}
-    </div>
-</section>
-
-<!-- Recent news -->
-<section class="bg-gray-50">
-    <div class="section">
-        <div class="flex items-end justify-between">
-            <div>
-                <p class="eyebrow">Updates</p>
-                <h2 class="section-title">Latest news</h2>
-            </div>
-            <a href="/news/" class="hidden text-primary-600 font-medium hover:underline sm:block">All news →</a>
-        </div>
-        <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {% for post in collections.post | reverse | limit(3) %}
-                <a href="{{ post.url }}" class="card block">
-                    <time class="text-sm text-gray-400">{{ post.date | readableDate }}</time>
-                    <h3 class="mt-2 text-lg font-bold text-gray-900">{{ post.data.title }}</h3>
-                    {% if post.data.description %}
-                        <p class="mt-2 text-gray-600">{{ post.data.description }}</p>
-                    {% endif %}
-                    <span class="mt-3 inline-block font-medium text-primary-600">Read more →</span>
-                </a>
-            {% endfor %}
-        </div>
-    </div>
-</section>
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=/ja/">
+    <title>Sato Laboratory / 佐藤（雅）研究室</title>
+    <script>
+      location.replace(navigator.language.toLowerCase().startsWith("ja") ? "/ja/" : "/en/");
+    </script>
+  </head>
+  <body>
+    <p><a href="/ja/">日本語</a> / <a href="/en/">English</a></p>
+  </body>
+</html>
