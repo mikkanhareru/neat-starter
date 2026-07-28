@@ -1,14 +1,29 @@
 ---
-items:
-  - text: Home
-    url: "/"
-  - text: Research
-    url: "/research/"
-  - text: Members
-    url: "/members/"
-  - text: Publications
-    url: "/publications/"
-  - text: News
-    url: "/news/"
-  - text: Contact
-    url: "/contact/"
+ja:
+  items:
+    - text: ホーム
+      url: "/ja/"
+    - text: 研究
+      url: "/ja/research/"
+    - text: メンバー
+      url: "/ja/members/"
+    - text: 論文・発表
+      url: "/ja/publications/"
+    - text: ニュース
+      url: "/ja/news/"
+    - text: お問い合わせ
+      url: "/ja/contact/"
+en:
+  items:
+    - text: Home
+      url: "/en/"
+    - text: Research
+      url: "/en/research/"
+    - text: Members
+      url: "/en/members/"
+    - text: Publications
+      url: "/en/publications/"
+    - text: News
+      url: "/en/news/"
+    - text: Contact
+      url: "/en/contact/"

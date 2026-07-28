@@ -4,11 +4,11 @@ prism: true
 ---
 
 <article class="container max-w-3xl py-16">
-    <a href="/news/" class="text-sm font-medium text-primary-600 hover:underline">← Back to News</a>
+    <a href="{{ '/news/' | locale_url }}" class="text-sm font-medium text-primary-600 hover:underline">{{ t.post.back_to_news }}</a>
     <div class="mt-6 pb-6 border-b border-gray-100">
         <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900">{{ title }}</h1>
         <p class="mt-3 text-sm font-medium text-gray-500">
-            <time>{{ date | readableDate }}</time> · by {{ author }}
+            <time>{{ date | readableDate }}</time> · {{ t.post.by }} {{ author }}
         </p>
     </div>
     <div class="prose lg:prose-lg mt-8 max-w-none">
