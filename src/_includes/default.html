@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+{% set brandName = settings.name_ja if page.lang == "ja" else settings.name %}
+<html lang="{{ page.lang }}">
   <head>
     <meta charset="UTF-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-      {% if title %}{{ title }} | {{ settings.name }}{% else %}{{ settings.name }}{% endif %}
+      {% if title %}{{ title }} | {{ brandName }}{% else %}{{ brandName }}{% endif %}
     </title>
-    <meta name="description" content="{% if description %}{{ description }}{% else %}{{ settings.name }} — research in high performance computing.{% endif %}"/>
+    <meta name="description" content="{% if description %}{{ description }}{% else %}{{ brandName }} — research in high performance computing.{% endif %}"/>
+    {% for alt in page.url | locale_links %}
+      <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url }}">
+    {% endfor %}
     {% block head %}{% endblock %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

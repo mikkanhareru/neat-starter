@@ -1,0 +1,14 @@
+    <h2 class="mt-12 text-2xl font-bold text-gray-900">{{ t.research.cards_title }}</h2>
+    <div class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {% for p in collections.project | filterByLang(page.lang) | sort(attribute="data.order") %}
+            <div class="card">
+                <div class="text-3xl">{{ p.data.icon }}</div>
+                <h3 class="mt-4 text-lg font-bold text-gray-900">{{ p.data.title }}</h3>
+                <p class="mt-2 text-gray-700">{{ p.data.summary }}</p>
+                {% if p.templateContent %}
+                    <div class="prose prose-sm mt-3 text-gray-700">{{ p.templateContent | safe }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>

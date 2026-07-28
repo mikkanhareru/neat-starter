@@ -1,0 +1,43 @@
+<section class="section">
+    <p class="eyebrow">{{ t.contact.eyebrow }}</p>
+    <h1 class="section-title">{{ t.contact.title }}</h1>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-2">
+        <div class="space-y-6">
+            <div>
+                <h3 class="font-semibold text-gray-900">{{ t.contact.address_heading }}</h3>
+                <p class="mt-1 text-gray-700">
+                    {{ t.contact.address_body | safe }}
+                </p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900">{{ t.contact.email_heading }}</h3>
+                <p class="mt-1">
+                    <a href="mailto:{{ settings.author | lower | replace(' ', '.') }}@example.tohoku.ac.jp"
+                       class="text-primary-600 hover:underline">masa@tohoku.ac.jp</a>
+                    <span class="block text-sm text-gray-400">{{ t.contact.email_note }}</span>
+                </p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900">{{ t.contact.prospective_heading }}</h3>
+                <p class="mt-1 text-gray-700">
+                    {{ t.contact.prospective_body }}
+                </p>
+            </div>
+        </div>
+
+        <div>
+            <div class="overflow-hidden rounded-xl border border-gray-200">
+                <iframe
+                    title="{{ t.contact.map_title }}"
+                    src="https://www.google.com/maps?q=Tohoku+University+Aobayama+Campus&output=embed"
+                    class="h-80 w-full"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="mt-3 text-sm text-gray-400">
+                {{ t.contact.map_note }}
+            </p>
+        </div>
+    </div>
+</section>

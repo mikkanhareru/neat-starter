@@ -10,4 +10,4 @@ Jesus Urbaneja, a member of our laboratory, presented a paper at ISC High Perfor
 
 Jesus Urbaneja, Masahito Kumagai, Masayuki Sato, Kazuhiko Komatsu, Hiroaki Kobayashi, "A Coevolutionary Framework for Noise-Resistant Quantum Architecture Search," Proceedings of ISC High Performance 2026 (41st International Conference), pp. 1–11, June 2026.
 
-See our [Publications](/publications/) page for more details.
+See our [Publications](/en/publications/) page for more details.

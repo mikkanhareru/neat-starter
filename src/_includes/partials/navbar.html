@@ -1,10 +1,13 @@
 <header class="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/90 backdrop-blur">
-    <nav class="flex items-center justify-between flex-wrap py-4 container" x-data="{ isOpen: false }" @keydown.escape="isOpen = false" @click.away="isOpen = false">
+    <nav class="flex items-center justify-between flex-wrap py-4 container max-w-5xl" x-data="{ isOpen: false }" @keydown.escape="isOpen = false" @click.away="isOpen = false">
         <!-- Logo / Lab name -->
         <div class="flex items-center">
-            <a href="/" class="flex items-center gap-2 font-bold text-lg text-gray-900">
-                <img src="/static/img/logo.svg" alt="Sato Lab logo" class="h-8 w-8 rounded-md">
-                <span>Sato Laboratory</span>
+            <a href="/{{ page.lang }}/" class="flex items-center gap-2 text-gray-900">
+                <img src="/static/img/logo.svg" alt="Sato Lab logo" class="h-12 w-12 rounded-md">
+                <span class="leading-tight">
+                    <span class="block font-bold text-lg">{{ settings.name }}</span>
+                    <span class="block text-xs font-medium text-gray-500">GSIS/SE, Tohoku University</span>
+                </span>
             </a>
         </div>
 
@@ -18,13 +21,21 @@
 
         <!-- Menu -->
         <div class="w-full lg:flex lg:items-center lg:w-auto" :class="{ 'block': isOpen, 'hidden': !isOpen }">
-            {% if navigation.items %}
+            {% set nav = navigation[page.lang] %}
+            {% if nav.items %}
                 <ul class="pt-4 lg:pt-0 lg:flex lg:items-center lg:gap-1">
-                    {% for item in navigation.items %}
+                    {% for item in nav.items %}
                         <li>
                             <a @click="isOpen = false"
                                class="block rounded-md px-4 py-2 font-medium text-gray-600 transition hover:text-primary-600 hover:bg-primary-50"
                                href="{{ item.url }}">{{ item.text }}</a>
+                        </li>
+                    {% endfor %}
+                    {% for alt in page.url | locale_links %}
+                        <li>
+                            <a @click="isOpen = false"
+                               class="block rounded-md px-4 py-2 font-medium text-gray-600 transition hover:text-primary-600 hover:bg-primary-50"
+                               href="{{ alt.url }}">{{ alt.label }}</a>
                         </li>
                     {% endfor %}
                 </ul>

@@ -1,10 +1,6 @@
----
-layout: blog
-permalink: /news/
----
-
 <section class="mt-10 divide-y divide-gray-100">
-    {% for post in collections.post | reverse %}
+    {% set posts = collections.post | filterByLang(page.lang) | reverse %}
+    {% for post in posts %}
         <article class="py-8">
             <time class="text-sm text-gray-400">{{ post.date | readableDate }}</time>
             <h2 class="mt-1 text-2xl font-bold text-gray-900">
@@ -12,12 +8,12 @@ permalink: /news/
                     {{ post.data.title or "Untitled" }}
                 </a>
             </h2>
-            <p class="mt-1 text-sm text-gray-500">by {{ post.data.author }}</p>
+            <p class="mt-1 text-sm text-gray-700">{{ t.post.by }} {{ post.data.author }}</p>
             {% if post.data.description %}
-                <p class="mt-3 text-gray-600">{{ post.data.description }}</p>
+                <p class="mt-3 text-gray-700">{{ post.data.description }}</p>
             {% endif %}
             <a href="{{ post.url | url }}" class="mt-3 inline-block font-medium text-primary-600 hover:underline">
-                Read more →
+                {{ t.home.read_more }}
             </a>
         </article>
     {% endfor %}

@@ -2,10 +2,19 @@ const yaml = require("js-yaml");
 const { DateTime } = require("luxon");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const htmlmin = require("html-minifier");
+const { EleventyI18nPlugin } = require("@11ty/eleventy");
 
 module.exports = function (eleventyConfig) {
   // Disable automatic use of your .gitignore
   eleventyConfig.setUseGitIgnore(false);
+
+  // Internationalization: page.lang is derived from the first URL path
+  // segment (/ja/... or /en/...). errorMode "never" so that locale_url
+  // never throws for pages (e.g. news posts) that don't have a translation.
+  eleventyConfig.addPlugin(EleventyI18nPlugin, {
+    defaultLanguage: "ja",
+    errorMode: "never",
+  });
 
   // Merge data instead of overriding
   eleventyConfig.setDataDeepMerge(true);
@@ -40,6 +49,16 @@ module.exports = function (eleventyConfig) {
   // Jinja2-style selectattr(attr, "equalto", value) comparisons)
   eleventyConfig.addFilter("filterByAttr", (arr, key, value) =>
     (arr || []).filter((item) => item.data && item.data[key] === value)
+  );
+
+  // Filter a collection to items matching a locale. Items with an explicit
+  // `lang` value (members/research — permalink:false, so page.lang can't be
+  // derived from a URL) use that; everything else (posts, which do have a
+  // real /ja/ or /en/ URL) falls back to the URL-derived page.lang.
+  eleventyConfig.addFilter("filterByLang", (arr, lang) =>
+    (arr || []).filter(
+      (item) => (item.data.lang || item.data.page?.lang) === lang
+    )
   );
 
   // Syntax Highlighting for Code blocks
